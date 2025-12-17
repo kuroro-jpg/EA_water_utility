@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tubig Pilipinas ERP Portal</title>
+    
+    <!-- Typography: Inter (Single font family for uniformity) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">💧</div>
+            <div class="brand-text">WUP <span style="font-weight: 400; opacity: 0.7;">SYSTEM</span></div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-category">Core Operations</div>
+            
+            <a href="#" class="nav-item active" onclick="switchView('view-meter', this)">
+                <span class="nav-icon">📊</span> Meter Reading
+            </a>
+            
+            <a href="#" class="nav-item" onclick="switchView('view-leak', this)">
+                <span class="nav-icon">🚨</span> Leak Management
+            </a>
+
+            <div class="nav-category">Finance</div>
+            
+            <a href="#" class="nav-item" onclick="switchView('view-billing', this)">
+                <span class="nav-icon">₱</span> Billing & Collect
+            </a>
+            
+            <a href="#" class="nav-item" onclick="switchView('view-disconnect', this)">
+                <span class="nav-icon">✂️</span> Disconnections
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sys-status">System Online • v2.4</div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+        
+        <!-- Top Header -->
+        <header class="top-bar">
+            <div class="breadcrumbs" id="page-breadcrumb">Operations / Meter Reading</div>
+            <div class="user-profile">
+                <div class="user-info">
+                    <span class="user-name">Engr. R. Santos</span>
+                    <span class="user-role">Operations Manager</span>
+                </div>
+                <div class="user-avatar">RS</div>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Container -->
+        <div class="content-wrapper">
+
+            <!-- VIEW 1: METER READING SYSTEM -->
+            <section id="view-meter" class="view-section active">
+                <div class="page-header">
+                    <div>
+                        <h1>Meter Reading Dashboard</h1>
+                        <p class="subtitle">Monitor daily consumption in Metro Manila Zone 4.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="showToast('Syncing data from field devices...')">Sync Field Data</button>
+                </div>
+
+                <!-- KPIs -->
+                <div class="stats-grid">
+                    <div class="card stat-card">
+                        <div class="stat-title">Readings Today</div>
+                        <div class="stat-value">1,240</div>
+                        <div class="stat-trend text-green">98% Completion Rate</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-title">Avg. Consumption</div>
+                        <div class="stat-value">24 m³</div>
+                        <div class="stat-trend">Per Household</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-title">Anomalies Detected</div>
+                        <div class="stat-value text-red">15</div>
+                        <div class="stat-trend">Needs Validation</div>
+                    </div>
+                </div>
+
+                <!-- Meter Table -->
+                <div class="card table-container">
+                    <div class="table-header">
+                        <h3>Recent Meter Uploads</h3>
+                        <input type="text" class="search-box" placeholder="Search Meter Serial..." onkeyup="filterTable(this, 'meter-table')">
+                    </div>
+                    <table id="meter-table">
+                        <thead>
+                            <tr>
+                                <th>Meter Serial</th>
+                                <th>Customer Name</th>
+                                <th>Barangay / Location</th>
+                                <th>Reading (m³)</th>
+                                <th>Reader</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="mono">MTR-10293</td>
+                                <td>Dela Cruz, Juan</td>
+                                <td>Brgy. San Antonio, Pasig</td>
+                                <td>4502</td>
+                                <td>P. Garcia</td>
+                                <td><span class="pill pill-success">Verified</span></td>
+                            </tr>
+                            <tr>
+                                <td class="mono">MTR-10294</td>
+                                <td>Reyes, Maria</td>
+                                <td>Brgy. Kapitolyo, Pasig</td>
+                                <td>3100</td>
+                                <td>P. Garcia</td>
+                                <td><span class="pill pill-warning">High Usage</span></td>
+                            </tr>
+                            <tr>
+                                <td class="mono">MTR-10295</td>
+                                <td>Tan, Wilson</td>
+                                <td>Brgy. Pineda, Pasig</td>
+                                <td>1205</td>
+                                <td>J. Ramos</td>
+                                <td><span class="pill pill-success">Verified</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- VIEW 2: LEAK NOTIFICATION SYSTEM -->
+            <section id="view-leak" class="view-section" style="display: none;">
+                <div class="page-header">
+                    <div>
+                        <h1>Leak Incident Management</h1>
+                        <p class="subtitle">Triage and dispatch repair teams for reported leaks.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal()">+ Log New Incident</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="card stat-card">
+                        <div class="stat-title">Active Leaks</div>
+                        <div class="stat-value">8</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-title">Teams Deployed</div>
+                        <div class="stat-value">5</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-title">Est. Water Loss</div>
+                        <div class="stat-value text-red">450 L</div>
+                    </div>
+                </div>
+
+                <div class="card table-container">
+                    <div class="table-header">
+                        <h3>Incident Queue</h3>
+                        <input type="text" class="search-box" placeholder="Search ID..." onkeyup="filterTable(this, 'leak-table')">
+                    </div>
+                    <table id="leak-table">
+                        <thead>
+                            <tr>
+                                <th>Incident ID</th>
+                                <th>Source</th>
+                                <th>Location</th>
+                                <th>Reported Time</th>
+                                <th>Priority</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="mono">#L-2023-001</td>
+                                <td>IoT Sensor</td>
+                                <td>Main Pipe, EDSA Guadalupe</td>
+                                <td>08:30 AM</td>
+                                <td><span class="pill pill-danger">Critical</span></td>
+                                <td><button class="btn btn-sm" onclick="showToast('Team Alpha Dispatched')">Dispatch</button></td>
+                            </tr>
+                            <tr>
+                                <td class="mono">#L-2023-002</td>
+                                <td>Customer Call</td>
+                                <td>Lot 4, Blk 2, Brgy. Pembo</td>
+                                <td>09:15 AM</td>
+                                <td><span class="pill pill-warning">Medium</span></td>
+                                <td><button class="btn btn-sm" onclick="showToast('Assigned to Investigator')">Investigate</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- VIEW 3: BILLING SYSTEM -->
+            <section id="view-billing" class="view-section" style="display: none;">
+                <div class="page-header">
+                    <div>
+                        <h1>Billing & Collections</h1>
+                        <p class="subtitle">Manage invoices and payment status.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="showToast('Generating Bulk Invoices...')">Generate SOAs</button>
+                </div>
+
+                <div class="card table-container">
+                    <div class="table-header">
+                        <h3>Latest Transactions</h3>
+                        <input type="text" class="search-box" placeholder="Search Account..." onkeyup="filterTable(this, 'billing-table')">
+                    </div>
+                    <table id="billing-table">
+                        <thead>
+                            <tr>
+                                <th>Account No.</th>
+                                <th>Customer</th>
+                                <th>Billing Period</th>
+                                <th>Amount Due (PHP)</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="mono">001-229-110</td>
+                                <td>Mendoza, Arthur</td>
+                                <td>October 2023</td>
+                                <td style="font-weight: 600;">₱ 1,240.50</td>
+                                <td>Oct 30, 2023</td>
+                                <td><span class="pill pill-danger">Unpaid</span></td>
+                            </tr>
+                            <tr>
+                                <td class="mono">001-229-111</td>
+                                <td>Lim, Sarah</td>
+                                <td>October 2023</td>
+                                <td style="font-weight: 600;">₱ 850.00</td>
+                                <td>Oct 30, 2023</td>
+                                <td><span class="pill pill-success">Paid</span></td>
+                            </tr>
+                             <tr>
+                                <td class="mono">001-229-112</td>
+                                <td>Gonzales, Pedro</td>
+                                <td>September 2023</td>
+                                <td style="font-weight: 600;">₱ 2,100.00</td>
+                                <td>Sep 30, 2023</td>
+                                <td><span class="pill pill-danger">Overdue</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- VIEW 4: DISCONNECTIONS (Placeholder for structure) -->
+            <section id="view-disconnect" class="view-section" style="display: none;">
+                <div class="page-header">
+                    <div>
+                        <h1>Disconnection Orders</h1>
+                        <p class="subtitle">Accounts eligible for service interruption.</p>
+                    </div>
+                </div>
+                <div class="card" style="padding: 40px; text-align: center; color: #64748b;">
+                    No active disconnection orders for today.
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- MODAL POPUP -->
+    <div class="modal-overlay" id="genericModal">
+        <div class="modal-box">
+            <h2 class="modal-title">Log New Leak Incident</h2>
+            <div class="form-group">
+                <label>Reporter / Source</label>
+                <input type="text" class="input-field" placeholder="e.g., Juan Dela Cruz or Sensor ID">
+            </div>
+            <div class="form-group">
+                <label>Location (Barangay/Street)</label>
+                <input type="text" class="input-field" placeholder="e.g., Brgy. Holy Spirit, QC">
+            </div>
+            <div class="form-group">
+                <label>Severity Level</label>
+                <select class="input-field">
+                    <option>Low (Drip)</option>
+                    <option>Medium (Pipe Burst)</option>
+                    <option>High (Main Line Rupture)</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="closeModal(); showToast('Incident Logged Successfully');">Submit Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast">Action Completed Successfully</div>
+
+    <!-- External JS -->
+    <script src="script.js"></script>
+</body>
+</html>
